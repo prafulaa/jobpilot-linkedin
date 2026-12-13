@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobPilot — Local, Grounded LinkedIn Easy Apply Assistant</title>
+  <meta name="description" content="A local-first, human-in-the-loop LinkedIn Easy Apply assistant with grounded form filling, 6-layer safety rails, and a local web dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-elev: #0d111a;
+      --bg-card: rgba(17, 23, 36, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(99, 102, 241, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background mesh */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(60rem 40rem at 15% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(50rem 35rem at 85% 10%, rgba(6, 182, 212, 0.14), transparent 55%),
+        radial-gradient(45rem 35rem at 50% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 9, 15, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.45);
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 15%, #a5b4fc 55%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    /* Hero Terminal Preview */
+    .terminal {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #0a0e17;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.14);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+    .term-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+    .term-body {
+      padding: 20px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.75;
+      min-height: 270px;
+    }
+    .t-dim { color: #64748b; }
+    .t-cyan { color: #22d3ee; }
+    .t-green { color: #34d399; }
+    .t-amber { color: #fbbf24; }
+    .t-indigo { color: #a5b4fc; }
+    .t-rose { color: #fb7185; }
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--accent-2);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 56px 0 88px;
+    }
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .sec-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #818cf8;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .card.span-2 { grid-column: span 2; }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+    }
+    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    /* Interactive Resolver Demo */
+    .demo-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+    }
+    .demo-qs { display: flex; flex-direction: column; gap: 10px; }
+    .q-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .q-btn:hover { background: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.35); }
+    .q-btn.active {
+      background: rgba(99, 102, 241, 0.16);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.3);
+    }
+    .q-meta { display: block; font-size: 0.74rem; color: var(--dim); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+
+    .demo-out {
+      background: #080b13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .badge.fill { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge.decline { background: rgba(6, 182, 212, 0.14); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .badge.park { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .demo-answer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .demo-why { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .demo-trace {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--dim);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      position: relative;
+    }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #818cf8;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Quick Start */
+    .code-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #0a0e17;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+    .code-row:last-child { border-bottom: none; }
+    .copy-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 48px;
+      color: var(--dim);
+      font-size: 0.86rem;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .bento { grid-template-columns: 1fr; }
+      .card.span-2 { grid-column: span 1; }
+      .demo-wrap { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">JP</span>
+        <span>JobPilot</span>
+        <span class="brand-tag">LinkedIn Edition</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Resolver</a>
+        <a href="#pipeline">Architecture</a>
+        <a href="#quickstart">Quick Start</a>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/prafulaa/jobpilot-linkedin" target="_blank" rel="noopener">
+        ★ Star on GitHub
+      </a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="pill"><span class="pulse"></span> Open Source • 100% Local • MIT License</div>
+      <h1>Apply to LinkedIn Jobs on Autopilot — <span class="gradient-text">Without Ever Guessing.</span></h1>
+      <p>
+        A local-first, human-in-the-loop LinkedIn Easy Apply assistant. Grounded form filling from your own profile and answer bank, 6-layer safety rails, and a real-time web dashboard on your own machine.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#quickstart">Get Started in 60s →</a>
+        <a class="btn btn-ghost" href="https://github.com/prafulaa/jobpilot-linkedin" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="term-title">jobpilot — python main.py apply --dry-run</div>
+          <div class="term-title">127.0.0.1:8637</div>
+        </div>
+        <div class="term-body" id="term-body"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Local & Private (SQLite + YAML)</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-lbl">Hallucinated / Invented Answers</div></div>
+        <div class="stat"><div class="stat-num">6-Layer</div><div class="stat-lbl">Built-in Safety & Review Rails</div></div>
+        <div class="stat"><div class="stat-num">136+</div><div class="stat-lbl">Unit & Playwright E2E Tests</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Built for Reliability</div>
+        <h2>Engineered like production infrastructure, not a brittle script.</h2>
+        <p>Every form control, unknown question, and submission edge case is handled deterministically.</p>
+      </div>
+      <div class="bento">
+        <div class="card span-2">
+          <div class="card-icon">🎯</div>
+          <h3>Grounded Answer Engine — Never Invents a Fact</h3>
+          <p>Answers screening questions strictly from your <code>answers.yaml</code>, <code>profile_base.yaml</code>, and resume. Handles radios, dropdowns, tick-lists, switches, dates, numbers, and typeahead comboboxes. If a question asks for something you haven't stated, JobPilot parks the job and tells you the exact missing fact.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>6-Layer Safety Rails</h3>
+          <p>Starts in <strong>dry-run mode</strong> by default, enforces daily warm-up caps, respects an instant kill switch (<code>data/STOP</code>), records submission intent before clicking Submit, and halts on throttle streaks.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Local Web Dashboard</h3>
+          <p>Control search, triage, and apply runs from <code>http://127.0.0.1:8637</code>. Review parked questions, inspect uncertain submissions, and track interview conversion by search query.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3>Smart EEO & Consent Handling</h3>
+          <p>Automatically selects decline options on voluntary self-identification questions (gender, veteran, disability, race) and never types raw markers into text boxes.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧪</div>
+          <h3>Offline Playwright E2E Tested</h3>
+          <p>Verified against scripted multi-step LinkedIn Easy Apply modals — covering hidden steps, duplicate yes/no pages, rejected submits, vanished forms, and throttle requeues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Interactive Preview</div>
+        <h2>See how the Grounded Resolver decides.</h2>
+        <p>Click any real-world LinkedIn screening question below to inspect JobPilot's deterministic decision path.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-qs" id="demo-qs"></div>
+        <div class="demo-out" id="demo-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">End-to-End Pipeline</div>
+        <h2>Five clean stages from discovery to outcome tracking.</h2>
+      </div>
+      <div class="pipeline">
+        <div class="step"><div class="step-num">01 / SEARCH</div><h4>Fast Discovery</h4><p>Collects LinkedIn postings across your configured queries with human-paced breathers.</p></div>
+        <div class="step"><div class="step-num">02 / TRIAGE</div><h4>Resume Scoring</h4><p>Scores every job against your skills, seniority level, and resume fit before queueing.</p></div>
+        <div class="step"><div class="step-num">03 / FILL</div><h4>Grounded Engine</h4><p>Walks every modal step using your bank, profile facts, and resume — parking unknowns.</p></div>
+        <div class="step"><div class="step-num">04 / GATE</div><h4>Safety & Intent</h4><p>Checks kill switch, records submission intent, verifies confirmation, and saves evidence.</p></div>
+        <div class="step"><div class="step-num">05 / TRACK</div><h4>Outcome Analytics</h4><p>Reconciles views, downloads, and interviews back to each search group and score band.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Quick Start</div>
+        <h2>Up and running locally in under a minute.</h2>
+        <p>Requires Python 3.11+ and Chromium via Playwright. Everything stays on your machine.</p>
+      </div>
+      <div class="code-card">
+        <div class="code-row">
+          <code>git clone https://github.com/prafulaa/jobpilot-linkedin.git && cd jobpilot-linkedin</code>
+          <button class="copy-btn" data-copy="git clone https://github.com/prafulaa/jobpilot-linkedin.git && cd jobpilot-linkedin">Copy</button>
+        </div>
+        <div class="code-row">
+          <code>pip install -r requirements.txt && playwright install chromium</code>
+          <button class="copy-btn" data-copy="pip install -r requirements.txt && playwright install chromium">Copy</button>
+        </div>
+        <div class="code-row">
+          <code>cp profile_base.example.yaml profile_base.yaml && cp config.example.yaml config.yaml && cp answers.example.yaml answers.yaml</code>
+          <button class="copy-btn" data-copy="cp profile_base.example.yaml profile_base.yaml && cp config.example.yaml config.yaml && cp answers.example.yaml answers.yaml">Copy</button>
+        </div>
+        <div class="code-row">
+          <code>python webapp.py</code>
+          <button class="copy-btn" data-copy="python webapp.py">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>JobPilot (LinkedIn Edition)</strong> • Open-source under the MIT License.</div>
+      <div style="display:flex;gap:20px;">
+        <a href="https://github.com/prafulaa/jobpilot-linkedin" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/prafulaa/jobpilot-linkedin/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/prafulaa/jobpilot-linkedin/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Animated hero terminal
+    const lines = [
+      '<span class="t-dim">[12:14:01]</span> <span class="t-cyan">search</span>  → 326 queued jobs (score ≥ 55.0)',
+      '<span class="t-dim">[12:14:04]</span> <span class="t-indigo">apply</span>   → Technical Support Specialist @ Acme Systems',
+      '<span class="t-dim">[12:14:06]</span>   <span class="t-green">✓</span> [select] Highest level of education → <strong>Bachelor\'s Degree</strong> <span class="t-dim">(profile.facts)</span>',
+      '<span class="t-dim">[12:14:07]</span>   <span class="t-green">✓</span> [radio]  Authorized to work in the US? → <strong>Yes</strong> <span class="t-dim">(answers.yaml)</span>',
+      '<span class="t-dim">[12:14:08]</span>   <span class="t-cyan">⊘</span> [radio]  Voluntary EEO: Gender → <strong>Decline to self-identify</strong>',
+      '<span class="t-dim">[12:14:10]</span>   <span class="t-green">✓</span> [dry-run] Reached Submit step — screenshot saved, draft discarded.',
+      '<span class="t-dim">[12:14:14]</span> <span class="t-indigo">apply</span>   → Cloud Operations Engineer @ Nimbus Corp',
+      '<span class="t-dim">[12:14:16]</span>   <span class="t-amber">⏸</span> [parked] Active Secret clearance? <span class="t-dim">[needs: your clearance answer]</span>',
+    ];
+    const term = document.getElementById('term-body');
+    let idx = 0;
+    function tick() {
+      if (idx < lines.length) {
+        term.innerHTML = lines.slice(0, idx + 1).join('<br>') + ' <span class="cursor"></span>';
+        idx++;
+        setTimeout(tick, 420);
+      }
+    }
+    tick();
+
+    // Interactive Resolver Demo
+    const CASES = [
+      {
+        q: "Current Working Location? (City, State, Country)*",
+        ctrl: "text input",
+        status: "fill",
+        badge: "FILLED FROM PROFILE",
+        answer: "Arlington, Virginia, United States of America",
+        why: "Recognized as a composite identity field (city + state + country) — never truncated to just the city.",
+        trace: "rule: _identity(city_state_country) → profile.city + facts.state + facts.country"
+      },
+      {
+        q: "What is your gender?",
+        ctrl: "radio group",
+        status: "decline",
+        badge: "EEO AUTO-DECLINED",
+        answer: "Decline to self-identify",
+        why: "Voluntary self-identification questions automatically select the platform's decline option when present.",
+        trace: "rule: classify_form_answer(EEO_RE) → DECLINE → decline_option()"
+      },
+      {
+        q: "How many years of experience do you have with Windows?",
+        ctrl: "number input",
+        status: "park",
+        badge: "PARKED — NEEDS YOUR FACT",
+        answer: "⏸ Parked (nothing typed)",
+        why: "Windows is in your skills list, so JobPilot refuses to claim 0 or invent a number — it parks and asks for your exact count.",
+        trace: "rule: _years_answer → [needs: facts.skill_years.windows]"
+      },
+      {
+        q: "Do you hold an active Top Secret / SCI clearance?",
+        ctrl: "radio group",
+        status: "park",
+        badge: "PARKED — SENSITIVE FACT",
+        answer: "⏸ Parked (nothing selected)",
+        why: "Sensitive questions (clearance, citizenship, sponsorship) are never guessed unless explicitly answered in your bank.",
+        trace: "rule: _sensitive(clearance) → [needs: your answer about security clearances]"
+      },
+      {
+        q: "Are you willing to commute to Seattle, WA for this position?",
+        ctrl: "radio group",
+        status: "fill",
+        badge: "FILLED FROM PROFILE",
+        answer: "No",
+        why: "Seattle, WA is outside your configured work_area_states (VA, MD, DC) and commute_outside_area is false.",
+        trace: "rule: _location(commute_outside_area=False) → 'No'"
+      }
+    ];
+
+    const qsEl = document.getElementById('demo-qs');
+    const outEl = document.getElementById('demo-out');
+
+    function render(i) {
+      const c = CASES[i];
+      document.querySelectorAll('.q-btn').forEach((b, k) => b.classList.toggle('active', k === i));
+      outEl.innerHTML = `
+        <div>
+          <div class="badge ${c.status}">${c.badge}</div>
+          <div class="demo-answer">${c.answer}</div>
+          <p class="demo-why">${c.why}</p>
+        </div>
+        <div class="demo-trace">${c.trace}</div>
+      `;
+    }
+
+    CASES.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.className = 'q-btn' + (i === 0 ? ' active' : '');
+      b.innerHTML = `${c.q}<span class="q-meta">${c.ctrl}</span>`;
+      b.onclick = () => render(i);
+      qsEl.appendChild(b);
+    });
+    render(0);
+
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.copy);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
