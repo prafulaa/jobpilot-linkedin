@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+secrets.yaml
+secrets_*.yaml
+config.yaml
+profile_base.yaml
+answers.yaml
+answers_shared.yaml
+.pytest_cache/
+.ruff_cache/
+.zcode/

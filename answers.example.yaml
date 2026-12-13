@@ -1,0 +1,6 @@
+# Copy to answers.yaml and add your own screening question answers.
+answers:
+  "are you legally authorized to work in the united states?": "Yes"
+  "will you now, or in the future, require sponsorship for an employment visa status?": "No"
+  "how did you hear about this job?": "LinkedIn"
+  "when can you start?": "Immediately"

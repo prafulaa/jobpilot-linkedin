@@ -1,0 +1,51 @@
+# Copy to profile_base.yaml and fill in your own details.
+profile:
+  first_name: "Alex"
+  last_name: "Rivera"
+  phone: "555-0100"
+  city: "Arlington"
+  search_time_zone: "America/New_York"
+  resume_path: "data/resume.pdf"
+
+facts:
+  country: "United States of America"
+  state: "Virginia"
+  postal_code: "22201"
+  work_area_states: ["VA", "MD", "DC"]
+  reside_in_us: true
+  street_address: ""
+  email: ""
+  phone_type: "Mobile"
+  linkedin: "https://www.linkedin.com/in/your-handle"
+  website: ""
+  school: ""
+  highest_degree: "Bachelor's Degree"
+  enrolled: false
+  onsite: true
+  hybrid: true
+  remote: true
+  commute: true
+  commute_outside_area: false
+  relocate: false
+  travel: true
+  contract: true
+  shift_work: true
+  overtime: true
+  total_years_experience: 2
+  skill_years: {}
+  unknown_skill: "minimum"
+  driver_license: true
+  languages: ["English"]
+  consents:
+    - background_check
+    - privacy_notice
+    - accuracy_certification
+  start_date: "Immediately"
+
+scoring:
+  skills:
+    - Python
+    - SQL
+    - Linux
+    - Windows
+    - Active Directory

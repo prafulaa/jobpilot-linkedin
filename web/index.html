@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobPilot &mdash; LinkedIn Auto-Apply</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d6afe'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='7' width='20' height='13' rx='3' fill='url(%23g)'/%3E%3Cpath d='M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
+<div class="bg-glow g3"></div>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">JobPilot</div>
+        <div class="brand-sub">LinkedIn Auto-Apply</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Dashboard sections">
+      <button class="nav-item active" data-view="dashboard" aria-label="Dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="jobs" aria-label="Jobs">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Jobs</span>
+        <span class="badge" id="badgeQueued" title="queued"></span>
+      </button>
+      <button class="nav-item" data-view="answers" aria-label="Answers">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="16.5" r=".5"/></svg>
+        <span>Answers</span>
+        <span class="badge amber" id="badgeNeeded" title="needs answers"></span>
+      </button>
+      <button class="nav-item" data-view="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Settings</span>
+      </button>
+      <button class="nav-item" data-view="logs" aria-label="Activity">
+        <svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+        <span>Activity</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="stop-btn" id="btnStop" aria-label="Arm STOP">
+        <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        <span id="btnStopLabel">Arm STOP</span>
+      </button>
+      <div class="version">runs on this PC only &middot; 127.0.0.1</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="run-status" id="runStatus">
+        <span class="dot" id="runDot"></span>
+        <span id="runLabel" role="status">Idle</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn danger" id="btnStopRun" hidden>
+          <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          <span id="btnStopRunLabel">Stop run</span>
+        </button>
+        <div class="mode-switch" title="Practice: the bot fills every form and stops right before submitting (nothing is sent, screenshots are saved). For real: it actually submits applications to employers.">
+          <button class="mode-btn" id="modeDry" type="button">Practice</button>
+          <button class="mode-btn" id="modeLive" type="button">For real</button>
+        </div>
+        <span class="mode-hint" id="modeHint">fills forms, sends nothing</span>
+        <button class="btn primary" id="btnRunAll" disabled>
+          <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>
+          <span id="btnRunAllLabel">Run all</span>
+        </button>
+        <a class="btn" id="btnExport" href="/api/export.csv">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          CSV
+        </a>
+      </div>
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view" id="view-dashboard">
+
+      <div class="hero">
+        <div>
+          <h1 id="heroGreeting">Welcome back</h1>
+          <p class="hero-sub" id="heroSub">Review matches, applications, and questions that need attention.</p>
+        </div>
+        <div class="hero-side">
+          <a class="btn" href="/career-review" id="careerReview" target="_blank" rel="noopener" hidden>Employer shortlist</a>
+          <div class="next-run" id="nextRun"></div>
+        </div>
+      </div>
+
+      <div class="card attention" id="throttleCard" hidden>
+        <div>
+          <h2>Search throttle hold</h2>
+          <p id="throttleMsg"></p>
+        </div>
+      </div>
+
+      <div class="card attention" id="reviewCard" hidden>
+        <div>
+          <h2>Submissions to verify</h2>
+          <p id="reviewSummary"></p>
+        </div>
+        <button class="btn" data-goto="jobs" data-filter="uncertain">Review submissions</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-label">Applied today</div>
+          <div class="stat-value"><span id="statToday">0</span><span class="stat-sub" id="statCap">/ 15</span></div>
+          <div class="progress"><div class="progress-fill" id="capBar"></div></div>
+          <div class="stat-note" id="capNote">warm-up day 1</div>
+        </div>
+        <div class="stat"><div class="stat-label">Queued &amp; ready</div><div class="stat-value" id="statQueued">0</div><div class="stat-note green">scored above threshold</div></div>
+        <div class="stat"><div class="stat-label">Needs answers</div><div class="stat-value amber" id="statNeeded">0</div><div class="stat-note">parked, never guessed</div></div>
+        <div class="stat"><div class="stat-label">Failed / skipped</div><div class="stat-value" id="statFailed">0</div><div class="stat-note" id="statFailedNote"></div></div>
+        <div class="stat"><div class="stat-label">Total tracked</div><div class="stat-value" id="statTotal">0</div><div class="stat-note" id="statDiscovered"></div></div>
+      </div>
+
+      <div class="card setup" id="setupCard">
+        <div class="card-title">
+          <h2>Setup checklist</h2>
+          <span class="muted" id="setupSummary"></span>
+        </div>
+        <ul class="checklist" id="setupList"></ul>
+        <div class="quick-actions">
+          <button class="btn" data-action="login">1. Log in to LinkedIn</button>
+          <button class="btn" data-action="search">Find jobs</button>
+          <button class="btn" data-action="triage">Score jobs</button>
+          <button class="btn" data-action="apply">Apply to queue</button>
+          <button class="btn" data-action="outcomes">Check responses (viewed/rejected)</button>
+          <button class="btn" data-action="check_login">Check login</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><h2>Top of the queue</h2><button class="link" data-goto="jobs">view all</button></div>
+          <ul class="job-mini-list" id="queueTop"></ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2>Recent applications</h2><button class="link" data-goto="jobs" data-filter="applied">view all</button></div>
+          <ul class="job-mini-list" id="recentApplied"></ul>
+        </div>
+      </div>
+
+      <div class="card" id="neededCard" hidden>
+        <div class="card-title">
+          <h2>Questions waiting for your answer</h2>
+          <button class="link" data-goto="answers">answer them</button>
+        </div>
+        <ul class="needed-list" id="neededPreview"></ul>
+      </div>
+
+      <div class="card" id="tracksCard">
+        <div class="card-title">
+          <h2>Career tracks, skills &amp; response rate</h2>
+          <span class="muted small" id="tracksSummary"></span>
+        </div>
+        <div class="track-grid" id="tracksGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h2>Activity</h2><button class="link" data-goto="logs">full log</button></div>
+        <pre class="mini-log" id="miniLog"></pre>
+      </div>
+    </section>
+
+    <!-- ================= JOBS ================= -->
+    <section class="view hidden" id="view-jobs">
+      <div class="toolbar">
+        <div class="chips" id="statusChips">
+          <button class="chip active" data-status="all">All</button>
+          <button class="chip" data-status="discovered">Discovered</button>
+          <button class="chip" data-status="queued">Queued</button>
+          <button class="chip" data-status="applied">Applied</button>
+          <button class="chip" data-status="uncertain">Submission review</button>
+          <button class="chip" data-status="manual">Manual (external)</button>
+          <button class="chip amber" data-status="needs_answers">Needs answers</button>
+          <button class="chip" data-status="failed">Failed</button>
+          <button class="chip" data-status="skipped">Skipped</button>
+        </div>
+        <input type="search" id="jobSearch" aria-label="Search title or company" class="search" placeholder="Search title or company&hellip;">
+      </div>
+      <div class="card table-card" tabindex="0" role="region" aria-label="Job results">
+        <table class="jobs-table">
+          <thead>
+            <tr><th>Score</th><th>Job</th><th>Company</th><th>Location</th><th>Posted</th><th>Status</th><th>Applied</th><th></th></tr>
+          </thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+        <div class="table-foot">
+          <span class="muted" id="jobsCount"></span>
+          <button class="btn" id="btnMoreJobs" hidden>Load more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANSWERS ================= -->
+    <section class="view hidden" id="view-answers">
+      <div class="card">
+        <div class="card-title">
+          <h2>Answer bank</h2>
+          <div class="row-actions">
+            <button class="btn" id="btnAddAnswer">+ Add answer</button>
+            <button class="btn primary" id="btnSaveAnswers">Save bank</button>
+          </div>
+        </div>
+        <p class="muted small">Matched fuzzily against form questions (&ge;85%). Anything unmatched is parked, never guessed.  Rows marked <em>shared</em> come from answers_shared.yaml (every site) and can&rsquo;t be deleted here; edit the answer to create a site override, and delete the override to fall back.</p>
+        <div id="answerRows"></div>
+      </div>
+
+      <div class="card" id="neededCardFull">
+        <div class="card-title">
+          <h2>Questions the bot refused to guess</h2>
+          <div class="row-actions">
+            <button class="btn" id="btnRetryParked">Requeue parked jobs</button>
+            <button class="btn" id="btnClearNeeded">Clear this list</button>
+          </div>
+        </div>
+        <p class="muted small">Workflow: add these to the bank above, save, then &ldquo;Requeue parked jobs&rdquo; and run triage + apply again.</p>
+        <ul class="needed-list" id="neededFull"></ul>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="view hidden" id="view-settings">
+      <div class="settings-grid">
+        <div class="card">
+          <h2>Auto-login</h2>
+          <p class="muted small">Saved credentials let the bot sign itself back in whenever the LinkedIn session expires. The password lives in plain text in <code>secrets.yaml</code> on this PC only &mdash; it is typed solely into LinkedIn's own login form and never shown again in this dashboard. Captcha / 2FA challenges still need you in the open browser window.</p>
+          <div class="form-grid">
+            <label>Email <input id="secEmail" type="email" autocomplete="off" placeholder="you@example.com"></label>
+            <label>Password <input id="secPassword" type="password" autocomplete="new-password" placeholder="type to save a new one"></label>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" id="btnSaveSecrets">Save credentials</button>
+            <button class="btn" id="btnClearSecrets">Remove saved</button>
+            <span class="muted small" id="secretsStatus"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Browser &amp; trust</h2>
+          <p class="muted small">The bot can drive <strong>your real Chrome profile</strong> &mdash; the one with your history, cookies and logged-in LinkedIn &mdash; so LinkedIn treats its clicks like yours (no bot-wall on Easy Apply). Keep it ON. When a run starts, <strong>all Chrome windows must be closed</strong>; your tabs and session are preserved.</p>
+          <label class="check">
+            <input type="checkbox" id="cfgRealChrome">
+            <span>Use my real Chrome profile <em>(recommended)</em></span>
+          </label>
+          <p class="muted small" id="chromeStatus"></p>
+        </div>
+
+        <div class="card">
+          <h2>Daily auto-run</h2>
+          <p class="muted small">Fully hands-off: every day at the set hour (your local time) the bot automatically finds fresh jobs, scores them and applies &mdash; no clicks needed. The dashboard must be running (it auto-starts with Windows).</p>
+          <div class="form-grid">
+            <label class="check"><input type="checkbox" id="auEnabled"> Enable daily auto-run</label>
+            <label>Run at hour (0-23) <input id="auHour" type="number" min="0" max="23" value="9"></label>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" id="btnSaveAutomation">Save schedule</button>
+            <span class="muted small" id="auStatus"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Search</h2>
+          <div class="form-grid">
+            <label>Search locations (comma-separated; e.g. Washington DC-Baltimore Northern Virginia) <input id="cfgLocation" placeholder="Washington DC-Baltimore Northern Virginia"></label>
+            <label>geoId <span class="muted small">(optional)</span> <input id="cfgGeoId" placeholder=""></label>
+            <label>Date posted
+              <select id="cfgDatePosted"><option value="day">Past 24 hours</option><option value="week">Past week</option><option value="month">Past month</option></select>
+            </label>
+            <label>Sort <select id="cfgSort"><option value="recent">Newest first</option><option value="relevant">Relevance</option></select></label>
+            <label>Max pages per search <input id="cfgPages" type="number" min="1" max="25"></label>
+            <label class="check"><input type="checkbox" id="cfgEasyApply" checked> Easy Apply jobs only</label>
+            <label class="check"><input type="checkbox" id="cfgFast" checked> Fast search <span class="muted small">(lightweight guest endpoints; auto-falls back to browser if LinkedIn pushes back)</span></label>
+          </div>
+          <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px">
+            <span>Experience level <span class="muted small">(none = all levels)</span>:</span>
+            <label class="check"><input type="checkbox" class="cfgLevel" value="1"> Internship</label>
+            <label class="check"><input type="checkbox" class="cfgLevel" value="2"> Entry</label>
+            <label class="check"><input type="checkbox" class="cfgLevel" value="3"> Associate</label>
+            <label class="check"><input type="checkbox" class="cfgLevel" value="4"> Mid-Senior</label>
+            <label class="check"><input type="checkbox" class="cfgLevel" value="5"> Director</label>
+            <label class="check"><input type="checkbox" class="cfgLevel" value="6"> Executive</label>
+            <label class="check"><input type="checkbox" id="cfgRemote"> Remote only</label>
+          </div>
+          <label class="full">Search keywords (one per line under each [role family])
+            <textarea id="cfgKeywords" rows="8" spellcheck="false"></textarea>
+          </label>
+          <div class="form-grid">
+            <label class="full">Company blacklist <span class="muted small">(comma separated)</span><input id="cfgCompanyBl" placeholder="Revature, CyberCoders"></label>
+            <label class="full">Title blacklist <span class="muted small">(comma separated)</span><input id="cfgTitleBl" placeholder="senior, manager, principal"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Profile &amp; resume</h2>
+          <div class="form-grid">
+            <label>Phone <input id="cfgPhone" placeholder="+1 555 123 4567"></label>
+            <label>Home city <input id="cfgCity" placeholder="New York, New York"></label>
+          </div>
+          <div class="upload-row">
+            <div>
+              <div class="stat-label">Resume</div>
+              <div id="resumeStatus" class="muted">no file</div>
+            </div>
+            <label class="btn upload-btn">
+              Upload PDF / DOCX
+              <input type="file" id="resumeFile" accept=".pdf,.docx" hidden>
+            </label>
+          </div>
+          <h2 class="mt">Scoring</h2>
+          <div class="form-grid">
+            <label>Queue threshold (0&ndash;100) <input id="cfgThreshold" type="number" min="0" max="100"></label>
+          </div>
+          <label class="full">Skills counted in scoring <span class="muted small">(comma separated)</span>
+            <textarea id="cfgSkills" rows="4" spellcheck="false"></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Speed &amp; parallel applying</h2>
+          <p class="muted small">Each worker is its own browser filling forms at the same time. Submits are still sent one-at-a-time with sane spacing, so LinkedIn never sees parallel submissions. 3 is a good default; more than 5 gains little and looks botty.</p>
+          <div class="form-grid">
+            <label>Parallel workers (1-5) <input id="cfgWorkers" type="number" min="1" max="5" value="3"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Safety</h2>
+          <div class="form-grid">
+            <label>Daily cap <input id="cfgCap" type="number" min="1" max="50"></label>
+            <label>Delay min (s) <input id="cfgDelayMin" type="number" min="5"></label>
+            <label>Delay max (s) <input id="cfgDelayMax" type="number" min="10"></label>
+          </div>
+          <label class="check danger-check">
+            <input type="checkbox" id="cfgFirstDry">
+            <span><strong>Practice mode</strong> — while checked, the bot fills every form and stops right before submitting. Nothing is ever sent. Uncheck only when you're ready for real applications.</span>
+          </label>
+          <p class="muted small">Warm-up is automatic: 5 applications on day 1, 10 on day 2, then your cap. UTC days, matching LinkedIn's reset.</p>
+        </div>
+      </div>
+      <div class="save-bar">
+        <button class="btn primary large" id="btnSaveConfig">Save settings</button>
+        <span class="muted small" id="cfgSavedMsg"></span>
+      </div>
+    </section>
+
+    <!-- ================= LOGS ================= -->
+    <section class="view hidden" id="view-logs">
+      <div class="card">
+        <div class="card-title"><h2>Recent runs</h2></div>
+        <ul id="runHistory" class="muted"></ul>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <h2>Activity log</h2>
+          <div class="row-actions">
+            <label class="check inline"><input type="checkbox" id="autoscroll" checked> auto-scroll</label>
+            <button class="btn" id="btnClearLog">Clear</button>
+          </div>
+        </div>
+        <pre class="full-log" id="fullLog"></pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- job detail modal -->
+<dialog class="modal-root" id="modalRoot" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="mTitle"></h3>
+        <div class="m-meta" id="mMeta"></div>
+      </div>
+      <button class="icon-btn" id="mClose" aria-label="Close job details" autofocus>&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-reason" id="mReason" hidden></div>
+      <div id="outcomeField" hidden>
+        <label>Employer response <select id="mOutcome">
+          <option value="unknown">Unknown</option><option value="viewed">Viewed</option>
+          <option value="downloaded">Resume downloaded</option><option value="interview">Interview</option>
+          <option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option>
+        </select></label> <button class="btn" id="saveOutcome">Save response</button>
+      </div>
+      <div class="m-score" id="mScore"></div>
+      <pre class="m-desc" id="mDesc"></pre>
+    </div>
+    <div class="modal-foot">
+      <a class="btn" id="mOpen" target="_blank" rel="noopener">Open on LinkedIn &nearr;</a>
+      <div class="row-actions">
+        <button class="btn" id="mConfirmApplied" hidden>Confirmed applied</button>
+        <button class="btn" id="mConfirmMissing" hidden>Requeue after checking</button>
+        <button class="btn" id="mQueue">Queue</button>
+        <button class="btn" id="mSkip">Skip</button>
+        <button class="btn primary" id="mClose2">Done</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

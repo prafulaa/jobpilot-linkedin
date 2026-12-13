@@ -1,0 +1,28 @@
+# Copy to config.yaml and customize your searches and safety settings.
+profile:
+  first_name: "Alex"
+  last_name: "Rivera"
+  phone: "555-0100"
+  city: "Arlington"
+  search_time_zone: "America/New_York"
+  resume_path: "data/resume.pdf"
+
+search:
+  location: "Arlington, VA"
+  queries:
+    - "IT Support Specialist"
+    - "Systems Administrator"
+    - "Junior Software Engineer"
+
+scoring:
+  min_score: 55
+  skills:
+    - Python
+    - SQL
+    - Linux
+    - Windows
+    - Active Directory
+
+safety:
+  first_run_dry_run: true
+  daily_cap: 25
