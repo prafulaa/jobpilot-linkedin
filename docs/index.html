@@ -469,6 +469,123 @@
     }
     .copy-btn:hover { color: var(--text); border-color: var(--accent); }
 
+    /* Interactive Dashboard UI Showcase */
+    .dash-window {
+      background: #0a0e17;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 102, 241, 0.16);
+    }
+    .dash-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dash-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .dash-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dash-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dash-btn:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.12); }
+    .dash-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .dash-btn.stop-armed { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fda4af; }
+    .dash-body { padding: 20px; }
+    .dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .kpi-v { font-size: 1.35rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+    .kpi-l { font-size: 0.73rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+    .dash-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .dtab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dtab.active { background: rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.35); color: #c7d2fe; }
+    .dash-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .dash-table th {
+      text-align: left;
+      color: var(--dim);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-table td { padding: 11px 10px; border-bottom: 1px solid rgba(148,163,184,0.08); vertical-align: middle; }
+    .score-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+    }
+    .st-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .st-queued { background: rgba(99, 102, 241, 0.14); color: #a5b4fc; }
+    .st-applied { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .st-needs_answers { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+    .st-uncertain { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .dash-note { font-size: 0.78rem; color: var(--muted); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -510,6 +627,7 @@
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
+        <a href="#ui">Dashboard UI</a>
         <a href="#demo">Live Resolver</a>
         <a href="#pipeline">Architecture</a>
         <a href="#quickstart">Quick Start</a>
@@ -582,6 +700,41 @@
           <div class="card-icon">🧪</div>
           <h3>Offline Playwright E2E Tested</h3>
           <p>Verified against scripted multi-step LinkedIn Easy Apply modals — covering hidden steps, duplicate yes/no pages, rejected submits, vanished forms, and throttle requeues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ui">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Interactive Dashboard UI</div>
+        <h2>Full command center at <code>127.0.0.1:8637</code>.</h2>
+        <p>Click through tabs, arm the kill switch, or requeue a parked job — this is a live interactive preview of JobPilot's local web UI.</p>
+      </div>
+      <div class="dash-window">
+        <div class="dash-chrome">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <span class="dash-url">http://127.0.0.1:8637</span>
+          </div>
+          <div class="dash-controls">
+            <button class="dash-btn" id="btn-dry">Dry Run: ON</button>
+            <button class="dash-btn" id="btn-stop">Kill Switch: Disarmed</button>
+            <button class="dash-btn primary" id="btn-run">▶ Simulate Apply Step</button>
+          </div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-kpis" id="dash-kpis"></div>
+          <div class="dash-tabs" id="dash-tabs"></div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead>
+                <tr><th>Score</th><th>Role & Company</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="dash-rows"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -752,6 +905,81 @@
       qsEl.appendChild(b);
     });
     render(0);
+
+    // Interactive Dashboard UI Preview
+    const jobs = [
+      { id: 1, score: 84.5, title: 'IT Support Specialist', company: 'Acme Systems', loc: 'Arlington, VA', status: 'queued', note: 'search:IT Support Specialist' },
+      { id: 2, score: 82.9, title: 'Junior Systems Administrator', company: 'CloudBridge', loc: 'Remote (US)', status: 'queued', note: 'search:Junior SysAdmin' },
+      { id: 3, score: 81.2, title: 'Data Center Technician', company: 'CoreRack', loc: 'Ashburn, VA', status: 'needs_answers', note: 'Parked: How many years of HVAC experience? [needs: skill_years]' },
+      { id: 4, score: 79.4, title: 'Technical Support Engineer', company: 'VantaWorks', loc: 'Reston, VA', status: 'applied', note: 'Submitted • Outcome: Interview' },
+      { id: 5, score: 78.0, title: 'Helpdesk Technician II', company: 'CyberShield', loc: 'Remote (US)', status: 'uncertain', note: 'Form closed before confirmation — screenshot saved for review' },
+    ];
+    let dashTab = 'all';
+    let dryRun = true;
+    let stopArmed = false;
+
+    function renderDash() {
+      const counts = { all: jobs.length, queued: 0, applied: 0, needs_answers: 0, uncertain: 0 };
+      jobs.forEach(j => counts[j.status]++);
+      document.getElementById('dash-kpis').innerHTML = [
+        ['Queued', counts.queued, '#a5b4fc'],
+        ['Applied', counts.applied, '#34d399'],
+        ['Needs Answers', counts.needs_answers, '#fbbf24'],
+        ['Needs Review', counts.uncertain, '#fda4af'],
+        ['Daily Cap', `${counts.applied} / 25`, '#22d3ee'],
+      ].map(([l, v, c]) => `<div class="kpi"><div class="kpi-v" style="color:${c}">${v}</div><div class="kpi-l">${l}</div></div>`).join('');
+
+      const tabs = [['all', 'All'], ['queued', 'Queued'], ['needs_answers', 'Parked'], ['uncertain', 'Review'], ['applied', 'Applied']];
+      document.getElementById('dash-tabs').innerHTML = tabs.map(([k, lbl]) =>
+        `<button class="dtab ${dashTab === k ? 'active' : ''}" data-tab="${k}">${lbl} (${counts[k]})</button>`
+      ).join('');
+      document.querySelectorAll('.dtab').forEach(b => b.onclick = () => { dashTab = b.dataset.tab; renderDash(); });
+
+      const visible = dashTab === 'all' ? jobs : jobs.filter(j => j.status === dashTab);
+      document.getElementById('dash-rows').innerHTML = visible.map(j => {
+        let act = '<span class="t-dim">—</span>';
+        if (j.status === 'needs_answers') act = `<button class="dash-btn" data-requeue="${j.id}">Answer & Requeue</button>`;
+        if (j.status === 'uncertain') act = `<button class="dash-btn" data-confirm="${j.id}">Mark Applied</button>`;
+        return `<tr>
+          <td><span class="score-pill">${j.score.toFixed(1)}</span></td>
+          <td><strong>${j.title}</strong> <span class="t-dim">@ ${j.company}</span><div class="dash-note">${j.note}</div></td>
+          <td><span class="st-pill st-${j.status}">${j.status.replace('_', ' ')}</span></td>
+          <td>${act}</td>
+        </tr>`;
+      }).join('');
+
+      document.querySelectorAll('[data-requeue]').forEach(b => b.onclick = () => {
+        const j = jobs.find(x => x.id === +b.dataset.requeue);
+        j.status = 'queued'; j.note = 'Answer banked → requeued'; renderDash();
+      });
+      document.querySelectorAll('[data-confirm]').forEach(b => b.onclick = () => {
+        const j = jobs.find(x => x.id === +b.dataset.confirm);
+        j.status = 'applied'; j.note = 'Verified in LinkedIn history'; renderDash();
+      });
+    }
+
+    document.getElementById('btn-dry').onclick = (e) => {
+      dryRun = !dryRun;
+      e.target.textContent = dryRun ? 'Dry Run: ON' : 'Dry Run: OFF (Live)';
+    };
+    document.getElementById('btn-stop').onclick = (e) => {
+      stopArmed = !stopArmed;
+      e.target.textContent = stopArmed ? 'Kill Switch: ARMED' : 'Kill Switch: Disarmed';
+      e.target.classList.toggle('stop-armed', stopArmed);
+    };
+    document.getElementById('btn-run').onclick = () => {
+      if (stopArmed) { alert('Kill switch (data/STOP) is armed — run blocked safely.'); return; }
+      const next = jobs.find(j => j.status === 'queued');
+      if (!next) return;
+      if (dryRun) {
+        next.note = 'Dry-run complete — screenshot saved, draft discarded (still queued)';
+      } else {
+        next.status = 'applied';
+        next.note = 'Submitted via Easy Apply • confirmation verified';
+      }
+      renderDash();
+    };
+    renderDash();
 
     // Copy buttons
     document.querySelectorAll('.copy-btn').forEach(btn => {
