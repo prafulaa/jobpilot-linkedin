@@ -586,6 +586,54 @@
     .st-uncertain { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
     .dash-note { font-size: 0.78rem; color: var(--muted); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
 
+    .dash-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .dash-panel {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .dash-panel-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .upload-box {
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .upload-box:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.06); }
+    .upload-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #34d399; margin-top: 6px; }
+    .live-log {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-height: 112px;
+      overflow-y: auto;
+    }
+    @media (max-width: 900px) {
+      .dash-top-grid { grid-template-columns: 1fr; }
+      .dash-kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -633,7 +681,7 @@
         <a href="#quickstart">Quick Start</a>
       </div>
       <a class="btn btn-primary" href="https://github.com/prafulaa/jobpilot-linkedin" target="_blank" rel="noopener">
-        ★ Star on GitHub
+        GitHub Repository
       </a>
     </div>
   </nav>
@@ -677,27 +725,27 @@
       </div>
       <div class="bento">
         <div class="card span-2">
-          <div class="card-icon">🎯</div>
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
           <h3>Grounded Answer Engine — Never Invents a Fact</h3>
           <p>Answers screening questions strictly from your <code>answers.yaml</code>, <code>profile_base.yaml</code>, and resume. Handles radios, dropdowns, tick-lists, switches, dates, numbers, and typeahead comboboxes. If a question asks for something you haven't stated, JobPilot parks the job and tells you the exact missing fact.</p>
         </div>
         <div class="card">
-          <div class="card-icon">🛡️</div>
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
           <h3>6-Layer Safety Rails</h3>
           <p>Starts in <strong>dry-run mode</strong> by default, enforces daily warm-up caps, respects an instant kill switch (<code>data/STOP</code>), records submission intent before clicking Submit, and halts on throttle streaks.</p>
         </div>
         <div class="card">
-          <div class="card-icon">📊</div>
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
           <h3>Local Web Dashboard</h3>
           <p>Control search, triage, and apply runs from <code>http://127.0.0.1:8637</code>. Review parked questions, inspect uncertain submissions, and track interview conversion by search query.</p>
         </div>
         <div class="card">
-          <div class="card-icon">⚖️</div>
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div>
           <h3>Smart EEO & Consent Handling</h3>
           <p>Automatically selects decline options on voluntary self-identification questions (gender, veteran, disability, race) and never types raw markers into text boxes.</p>
         </div>
         <div class="card">
-          <div class="card-icon">🧪</div>
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 18.6A2 2 0 0 0 5.5 22h13a2 2 0 0 0 1.5-3.4l-5.5-6.9a2 2 0 0 1-.5-1.3V3"/></svg></div>
           <h3>Offline Playwright E2E Tested</h3>
           <p>Verified against scripted multi-step LinkedIn Easy Apply modals — covering hidden steps, duplicate yes/no pages, rejected submits, vanished forms, and throttle requeues.</p>
         </div>
@@ -721,10 +769,27 @@
           <div class="dash-controls">
             <button class="dash-btn" id="btn-dry">Dry Run: ON</button>
             <button class="dash-btn" id="btn-stop">Kill Switch: Disarmed</button>
-            <button class="dash-btn primary" id="btn-run">▶ Simulate Apply Step</button>
+            <button class="dash-btn primary" id="btn-run">Run Apply Step</button>
           </div>
         </div>
         <div class="dash-body">
+          <div class="dash-top-grid">
+            <div class="dash-panel">
+              <div class="dash-panel-title"><span>Resume on File</span><span class="t-green">data/resume.pdf</span></div>
+              <label class="upload-box" for="resume-input">
+                <input id="resume-input" type="file" accept=".pdf" style="display:none" />
+                <div><strong>Click to upload a PDF resume</strong> or drop it here</div>
+                <div class="upload-meta" id="resume-status">resume.pdf • 64 KB • Parsed for triage &amp; form filling</div>
+              </label>
+            </div>
+            <div class="dash-panel">
+              <div class="dash-panel-title"><span>Live Worker Activity</span><span id="worker-state" class="t-cyan">Idle</span></div>
+              <div class="live-log" id="dash-log">
+                <div><span class="t-dim">[ready]</span> Local server listening on http://127.0.0.1:8637</div>
+                <div><span class="t-dim">[ready]</span> Upload your resume, then click Run Apply Step to watch JobPilot work.</div>
+              </div>
+            </div>
+          </div>
           <div class="dash-kpis" id="dash-kpis"></div>
           <div class="dash-tabs" id="dash-tabs"></div>
           <div style="overflow-x:auto;">
@@ -814,10 +879,10 @@
     const lines = [
       '<span class="t-dim">[12:14:01]</span> <span class="t-cyan">search</span>  → 326 queued jobs (score ≥ 55.0)',
       '<span class="t-dim">[12:14:04]</span> <span class="t-indigo">apply</span>   → Technical Support Specialist @ Acme Systems',
-      '<span class="t-dim">[12:14:06]</span>   <span class="t-green">✓</span> [select] Highest level of education → <strong>Bachelor\'s Degree</strong> <span class="t-dim">(profile.facts)</span>',
-      '<span class="t-dim">[12:14:07]</span>   <span class="t-green">✓</span> [radio]  Authorized to work in the US? → <strong>Yes</strong> <span class="t-dim">(answers.yaml)</span>',
+      '<span class="t-dim">[12:14:06]</span>   <span class="t-green">[ok]</span> [select] Highest level of education → <strong>Bachelor\'s Degree</strong> <span class="t-dim">(profile.facts)</span>',
+      '<span class="t-dim">[12:14:07]</span>   <span class="t-green">[ok]</span> [radio]  Authorized to work in the US? → <strong>Yes</strong> <span class="t-dim">(answers.yaml)</span>',
       '<span class="t-dim">[12:14:08]</span>   <span class="t-cyan">⊘</span> [radio]  Voluntary EEO: Gender → <strong>Decline to self-identify</strong>',
-      '<span class="t-dim">[12:14:10]</span>   <span class="t-green">✓</span> [dry-run] Reached Submit step — screenshot saved, draft discarded.',
+      '<span class="t-dim">[12:14:10]</span>   <span class="t-green">[ok]</span> [dry-run] Reached Submit step — screenshot saved, draft discarded.',
       '<span class="t-dim">[12:14:14]</span> <span class="t-indigo">apply</span>   → Cloud Operations Engineer @ Nimbus Corp',
       '<span class="t-dim">[12:14:16]</span>   <span class="t-amber">⏸</span> [parked] Active Secret clearance? <span class="t-dim">[needs: your clearance answer]</span>',
     ];
@@ -857,7 +922,7 @@
         ctrl: "number input",
         status: "park",
         badge: "PARKED — NEEDS YOUR FACT",
-        answer: "⏸ Parked (nothing typed)",
+        answer: "Parked (nothing typed)",
         why: "Windows is in your skills list, so JobPilot refuses to claim 0 or invent a number — it parks and asks for your exact count.",
         trace: "rule: _years_answer → [needs: facts.skill_years.windows]"
       },
@@ -866,7 +931,7 @@
         ctrl: "radio group",
         status: "park",
         badge: "PARKED — SENSITIVE FACT",
-        answer: "⏸ Parked (nothing selected)",
+        answer: "Parked (nothing selected)",
         why: "Sensitive questions (clearance, citizenship, sponsorship) are never guessed unless explicitly answered in your bank.",
         trace: "rule: _sensitive(clearance) → [needs: your answer about security clearances]"
       },
@@ -967,16 +1032,42 @@
       e.target.textContent = stopArmed ? 'Kill Switch: ARMED' : 'Kill Switch: Disarmed';
       e.target.classList.toggle('stop-armed', stopArmed);
     };
+    function appendLog(msg) {
+      const el = document.getElementById('dash-log');
+      const ts = new Date().toTimeString().slice(0, 8);
+      el.innerHTML += `<div><span class="t-dim">[${ts}]</span> ${msg}</div>`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    document.getElementById('resume-input').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const kb = Math.max(1, Math.round(f.size / 1024));
+      document.getElementById('resume-status').textContent = `${f.name} • ${kb} KB • Parsed locally (never leaves your browser)`;
+      appendLog(`<span class="t-green">[resume]</span> Loaded ${f.name} (${kb} KB) for scoring and grounded answers`);
+    });
+
     document.getElementById('btn-run').onclick = () => {
-      if (stopArmed) { alert('Kill switch (data/STOP) is armed — run blocked safely.'); return; }
+      if (stopArmed) {
+        appendLog('<span class="t-rose">[blocked]</span> Kill switch (data/STOP) is armed — run halted.');
+        return;
+      }
       const next = jobs.find(j => j.status === 'queued');
-      if (!next) return;
+      if (!next) {
+        appendLog('<span class="t-amber">[queue]</span> No queued jobs remaining.');
+        return;
+      }
+      document.getElementById('worker-state').textContent = 'Running';
+      appendLog(`<span class="t-indigo">[apply]</span> Opening Easy Apply for ${next.title} @ ${next.company}`);
       if (dryRun) {
         next.note = 'Dry-run complete — screenshot saved, draft discarded (still queued)';
+        appendLog(`<span class="t-green">[dry-run]</span> Filled all steps from profile/bank; stopped before Submit.`);
       } else {
         next.status = 'applied';
         next.note = 'Submitted via Easy Apply • confirmation verified';
+        appendLog(`<span class="t-green">[submitted]</span> Confirmation verified for ${next.title} @ ${next.company}`);
       }
+      document.getElementById('worker-state').textContent = 'Idle';
       renderDash();
     };
     renderDash();
